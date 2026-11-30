@@ -1,0 +1,17 @@
+function,login_delay_ms,setting,mem_mib,attacker_hps,attacker_source,note
+PBKDF2-HMAC-SHA256,10,42327,0.0,123878,measured,extrapolated-below-range
+PBKDF2-HMAC-SHA256,50,155886,0.0,33170,measured,measured-range
+PBKDF2-HMAC-SHA256,100,310421,0.0,16644,measured,measured-range
+PBKDF2-HMAC-SHA256,250,775216,0.0,6763,derived,measured-range
+bcrypt,10,8.0,0.0,8081,measured,below-tested-range (weakest tested exceeds budget)
+bcrypt,50,10.0,0.0,2045,measured,measured-range
+bcrypt,100,11.0,0.0,990,measured,measured-range
+bcrypt,250,12.0,0.0,498,measured,measured-range
+"scrypt (r=8,p=1)",10,4510,4.4,41665,estimated,extrapolated-below-range
+"scrypt (r=8,p=1)",50,21518,21.0,8732,estimated,measured-range
+"scrypt (r=8,p=1)",100,42408,41.4,4431,estimated,measured-range
+"scrypt (r=8,p=1)",250,105884,103.4,1169,estimated,measured-range
+"Argon2id (t=1,p=1)",10,16894,16.5,36205,measured,extrapolated-below-range
+"Argon2id (t=1,p=1)",50,73186,71.5,2332,measured,measured-range
+"Argon2id (t=1,p=1)",100,137934,134.7,669,measured,measured-range
+"Argon2id (t=1,p=1)",250,330285,322.5,68,measured,measured-range

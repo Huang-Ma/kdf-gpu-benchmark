@@ -1,0 +1,17 @@
+function,budget_ms,max_setting,mem_mib_at_setting,note
+PBKDF2-HMAC-SHA256,10,,,below smallest measured setting
+PBKDF2-HMAC-SHA256,50,153946,0.02,interpolated
+PBKDF2-HMAC-SHA256,100,312464,0.02,interpolated
+PBKDF2-HMAC-SHA256,250,776019,0.02,interpolated
+bcrypt,10,,,below smallest measured setting
+bcrypt,50,10,0.0,max integer cost measured <= budget
+bcrypt,100,11,0.0,max integer cost measured <= budget
+bcrypt,250,12,0.0,max integer cost measured <= budget
+"scrypt (r=8,p=1)",10,,,below smallest measured setting
+"scrypt (r=8,p=1)",50,21481,20.98,interpolated
+"scrypt (r=8,p=1)",100,42387,41.39,interpolated
+"scrypt (r=8,p=1)",250,105909,103.43,interpolated
+"Argon2id (t=1,p=1)",10,,,below smallest measured setting
+"Argon2id (t=1,p=1)",50,72941,71.23,interpolated
+"Argon2id (t=1,p=1)",100,137818,134.59,interpolated
+"Argon2id (t=1,p=1)",250,329269,321.55,interpolated

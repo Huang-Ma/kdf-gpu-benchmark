@@ -1,0 +1,28 @@
+function,param,value,time_ms,mem_mib
+PBKDF2-HMAC-SHA256,iterations,100000,28.9031,0.02
+PBKDF2-HMAC-SHA256,iterations,200000,68.0099,0.02
+PBKDF2-HMAC-SHA256,iterations,400000,124.8992,0.02
+PBKDF2-HMAC-SHA256,iterations,600000,195.0837,0.02
+PBKDF2-HMAC-SHA256,iterations,1000000,319.8797,0.02
+PBKDF2-HMAC-SHA256,iterations,2000000,640.1337,0.02
+PBKDF2-HMAC-SHA256,iterations,4000000,1281.315,0.02
+bcrypt,cost,8,10.8454,0.004
+bcrypt,cost,9,21.6046,0.004
+bcrypt,cost,10,43.3052,0.004
+bcrypt,cost,11,85.3266,0.004
+bcrypt,cost,12,172.9846,0.004
+bcrypt,cost,13,345.9307,0.004
+bcrypt,cost,14,694.4123,0.004
+bcrypt,cost,15,1392.3151,0.004
+"scrypt (r=8,p=1)",N,16384,37.7605,16.0
+"scrypt (r=8,p=1)",N,32768,77.1028,32.0
+"scrypt (r=8,p=1)",N,65536,155.0989,64.0
+"scrypt (r=8,p=1)",N,131072,309.146,128.0
+"scrypt (r=8,p=1)",N,262144,627.9693,256.0
+"scrypt (r=8,p=1)",N,524288,1285.9513,512.0
+"scrypt (r=8,p=1)",N,1048576,2467.5133,1024.0
+"Argon2id (t=1,p=1)",memory_KiB,65536,44.2927,64.0
+"Argon2id (t=1,p=1)",memory_KiB,131072,94.7983,128.0
+"Argon2id (t=1,p=1)",memory_KiB,262144,195.8625,256.0
+"Argon2id (t=1,p=1)",memory_KiB,524288,407.2846,512.0
+"Argon2id (t=1,p=1)",memory_KiB,1048576,810.0278,1024.0

@@ -1,0 +1,28 @@
+function,param,value,mode,hps,source,basis
+PBKDF2-HMAC-SHA256,iterations,100000,10900,51954,measured,Hashcat on RTX 5080 at this exact setting
+PBKDF2-HMAC-SHA256,iterations,200000,10900,25785,measured,Hashcat on RTX 5080 at this exact setting
+PBKDF2-HMAC-SHA256,iterations,400000,10900,12930,measured,Hashcat on RTX 5080 at this exact setting
+PBKDF2-HMAC-SHA256,iterations,600000,10900,8807,measured,Hashcat on RTX 5080 at this exact setting
+PBKDF2-HMAC-SHA256,iterations,1000000,10900,5202,derived,"PBKDF2 throughput 5.202e+09 inner-iters/s (measured) / iterations; Hashcat mode 10900 rejects iterations >= 1,000,000"
+PBKDF2-HMAC-SHA256,iterations,2000000,10900,2601,derived,"PBKDF2 throughput 5.202e+09 inner-iters/s (measured) / iterations; Hashcat mode 10900 rejects iterations >= 1,000,000"
+PBKDF2-HMAC-SHA256,iterations,4000000,10900,1301,derived,"PBKDF2 throughput 5.202e+09 inner-iters/s (measured) / iterations; Hashcat mode 10900 rejects iterations >= 1,000,000"
+bcrypt,cost,8,3200,8081,measured,Hashcat on RTX 5080 at this exact setting
+bcrypt,cost,9,3200,4062,measured,Hashcat on RTX 5080 at this exact setting
+bcrypt,cost,10,3200,2045,measured,Hashcat on RTX 5080 at this exact setting
+bcrypt,cost,11,3200,990,measured,Hashcat on RTX 5080 at this exact setting
+bcrypt,cost,12,3200,498,measured,Hashcat on RTX 5080 at this exact setting
+bcrypt,cost,13,3200,251,measured,Hashcat on RTX 5080 at this exact setting
+bcrypt,cost,14,3200,124,measured,Hashcat on RTX 5080 at this exact setting
+bcrypt,cost,15,3200,62,measured,Hashcat on RTX 5080 at this exact setting
+"scrypt (r=8,p=1)",N,16384,8900,11468,estimated,scrypt not measurable (hung display driver). <=64 MiB: 1/memory from the measured Argon2id 64 MiB point; >64 MiB: measured Argon2id curve at equal memory on same GPU. Likely a LOWER bound on attacker speed (scrypt is generally more GPU-friendly than Argon2id); uncertainty ~2-3x
+"scrypt (r=8,p=1)",N,32768,8900,5734,estimated,scrypt not measurable (hung display driver). <=64 MiB: 1/memory from the measured Argon2id 64 MiB point; >64 MiB: measured Argon2id curve at equal memory on same GPU. Likely a LOWER bound on attacker speed (scrypt is generally more GPU-friendly than Argon2id); uncertainty ~2-3x
+"scrypt (r=8,p=1)",N,65536,8900,2867,estimated,scrypt not measurable (hung display driver). <=64 MiB: 1/memory from the measured Argon2id 64 MiB point; >64 MiB: measured Argon2id curve at equal memory on same GPU. Likely a LOWER bound on attacker speed (scrypt is generally more GPU-friendly than Argon2id); uncertainty ~2-3x
+"scrypt (r=8,p=1)",N,131072,8900,784,estimated,scrypt not measurable (hung display driver). <=64 MiB: 1/memory from the measured Argon2id 64 MiB point; >64 MiB: measured Argon2id curve at equal memory on same GPU. Likely a LOWER bound on attacker speed (scrypt is generally more GPU-friendly than Argon2id); uncertainty ~2-3x
+"scrypt (r=8,p=1)",N,262144,8900,91,estimated,scrypt not measurable (hung display driver). <=64 MiB: 1/memory from the measured Argon2id 64 MiB point; >64 MiB: measured Argon2id curve at equal memory on same GPU. Likely a LOWER bound on attacker speed (scrypt is generally more GPU-friendly than Argon2id); uncertainty ~2-3x
+"scrypt (r=8,p=1)",N,524288,8900,38,estimated,scrypt not measurable (hung display driver). <=64 MiB: 1/memory from the measured Argon2id 64 MiB point; >64 MiB: measured Argon2id curve at equal memory on same GPU. Likely a LOWER bound on attacker speed (scrypt is generally more GPU-friendly than Argon2id); uncertainty ~2-3x
+"scrypt (r=8,p=1)",N,1048576,8900,16,estimated,scrypt not measurable (hung display driver). <=64 MiB: 1/memory from the measured Argon2id 64 MiB point; >64 MiB: measured Argon2id curve at equal memory on same GPU. Likely a LOWER bound on attacker speed (scrypt is generally more GPU-friendly than Argon2id); uncertainty ~2-3x
+"Argon2id (t=1,p=1)",memory_KiB,65536,34000,2867,measured,Hashcat on RTX 5080 at this exact setting
+"Argon2id (t=1,p=1)",memory_KiB,131072,34000,784,measured,Hashcat on RTX 5080 at this exact setting
+"Argon2id (t=1,p=1)",memory_KiB,262144,34000,91,measured,Hashcat on RTX 5080 at this exact setting
+"Argon2id (t=1,p=1)",memory_KiB,524288,34000,38,measured,Hashcat on RTX 5080 at this exact setting
+"Argon2id (t=1,p=1)",memory_KiB,1048576,34000,16,measured,Hashcat on RTX 5080 at this exact setting

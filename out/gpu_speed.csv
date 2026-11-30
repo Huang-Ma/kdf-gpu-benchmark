@@ -1,0 +1,28 @@
+function,param,value,mode,hps,note
+PBKDF2-HMAC-SHA256,iterations,100000,10900,51954,ok
+PBKDF2-HMAC-SHA256,iterations,200000,10900,25785,ok
+PBKDF2-HMAC-SHA256,iterations,400000,10900,12930,ok
+PBKDF2-HMAC-SHA256,iterations,600000,10900,8807,ok
+PBKDF2-HMAC-SHA256,iterations,1000000,10900,0,no-speed: hashcat (v7.0.0) starting
+PBKDF2-HMAC-SHA256,iterations,2000000,10900,0,no-speed: hashcat (v7.0.0) starting
+PBKDF2-HMAC-SHA256,iterations,4000000,10900,0,no-speed: hashcat (v7.0.0) starting
+bcrypt,cost,8,3200,8081,ok
+bcrypt,cost,9,3200,4062,ok
+bcrypt,cost,10,3200,2045,ok
+bcrypt,cost,11,3200,990,ok
+bcrypt,cost,12,3200,498,ok
+bcrypt,cost,13,3200,251,ok
+bcrypt,cost,14,3200,124,ok
+bcrypt,cost,15,3200,62,ok
+"scrypt (r=8,p=1)",N,16384,8900,0,no-speed: hashcat (v7.0.0) starting
+"scrypt (r=8,p=1)",N,32768,8900,0,no-speed: hashcat (v7.0.0) starting
+"scrypt (r=8,p=1)",N,65536,8900,0,no-speed: hashcat (v7.0.0) starting
+"scrypt (r=8,p=1)",N,131072,8900,0,no-speed: hashcat (v7.0.0) starting
+"scrypt (r=8,p=1)",N,262144,8900,0,no-speed: hashcat (v7.0.0) starting
+"scrypt (r=8,p=1)",N,524288,8900,0,no-speed: hashcat (v7.0.0) starting
+"scrypt (r=8,p=1)",N,1048576,8900,0,no-speed: hashcat (v7.0.0) starting
+"Argon2id (t=1,p=1)",memory_KiB,65536,34000,2867,ok
+"Argon2id (t=1,p=1)",memory_KiB,131072,34000,784,ok
+"Argon2id (t=1,p=1)",memory_KiB,262144,34000,91,ok
+"Argon2id (t=1,p=1)",memory_KiB,524288,34000,38,ok
+"Argon2id (t=1,p=1)",memory_KiB,1048576,34000,16,ok
