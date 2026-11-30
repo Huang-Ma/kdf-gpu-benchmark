@@ -1,0 +1,4 @@
+iterations,predicted_hps,classification
+1000000,5202.15,inverse-work model extrapolation
+2000000,2601.075,inverse-work model extrapolation
+4000000,1300.5375,inverse-work model extrapolation

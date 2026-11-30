@@ -1,0 +1,28 @@
+function,param,value,server_ms,configured_memory_mib,gpu_hps,gpu_status,gpu_summary
+PBKDF2-HMAC-SHA256,iterations,100000,28.9031,,51954.0,recorded,maximum reported status speed
+PBKDF2-HMAC-SHA256,iterations,200000,68.0099,,25785.0,recorded,maximum reported status speed
+PBKDF2-HMAC-SHA256,iterations,400000,124.8992,,12930.0,recorded,maximum reported status speed
+PBKDF2-HMAC-SHA256,iterations,600000,195.0837,,8807.0,recorded,maximum reported status speed
+PBKDF2-HMAC-SHA256,iterations,1000000,319.8797,,,unavailable,no-speed: hashcat (v7.0.0) starting
+PBKDF2-HMAC-SHA256,iterations,2000000,640.1337,,,unavailable,no-speed: hashcat (v7.0.0) starting
+PBKDF2-HMAC-SHA256,iterations,4000000,1281.315,,,unavailable,no-speed: hashcat (v7.0.0) starting
+bcrypt,cost,8,10.8454,,8081.0,recorded,maximum reported status speed
+bcrypt,cost,9,21.6046,,4062.0,recorded,maximum reported status speed
+bcrypt,cost,10,43.3052,,2045.0,recorded,maximum reported status speed
+bcrypt,cost,11,85.3266,,990.0,recorded,maximum reported status speed
+bcrypt,cost,12,172.9846,,498.0,recorded,maximum reported status speed
+bcrypt,cost,13,345.9307,,251.0,recorded,maximum reported status speed
+bcrypt,cost,14,694.4123,,124.0,recorded,maximum reported status speed
+bcrypt,cost,15,1392.3151,,62.0,recorded,maximum reported status speed
+"scrypt (r=8,p=1)",N,16384,37.7605,16.0,,unavailable,no-speed: hashcat (v7.0.0) starting
+"scrypt (r=8,p=1)",N,32768,77.1028,32.0,,unavailable,no-speed: hashcat (v7.0.0) starting
+"scrypt (r=8,p=1)",N,65536,155.0989,64.0,,unavailable,no-speed: hashcat (v7.0.0) starting
+"scrypt (r=8,p=1)",N,131072,309.146,128.0,,unavailable,no-speed: hashcat (v7.0.0) starting
+"scrypt (r=8,p=1)",N,262144,627.9693,256.0,,unavailable,no-speed: hashcat (v7.0.0) starting
+"scrypt (r=8,p=1)",N,524288,1285.9513,512.0,,unavailable,no-speed: hashcat (v7.0.0) starting
+"scrypt (r=8,p=1)",N,1048576,2467.5133,1024.0,,unavailable,no-speed: hashcat (v7.0.0) starting
+"Argon2id (t=1,p=1)",memory_KiB,65536,44.2927,64.0,2867.0,recorded,maximum reported status speed
+"Argon2id (t=1,p=1)",memory_KiB,131072,94.7983,128.0,784.0,recorded,maximum reported status speed
+"Argon2id (t=1,p=1)",memory_KiB,262144,195.8625,256.0,91.0,recorded,maximum reported status speed
+"Argon2id (t=1,p=1)",memory_KiB,524288,407.2846,512.0,38.0,recorded,maximum reported status speed
+"Argon2id (t=1,p=1)",memory_KiB,1048576,810.0278,1024.0,16.0,recorded,maximum reported status speed

@@ -1,11 +1,31 @@
 # KDF GPU Benchmark
 
-Code and data for the project "Comparing PBKDF2, bcrypt, scrypt, and Argon2id Against GPU Password Cracking". Two things are measured on one machine at matching settings:
+Code and data for the project "Comparing PBKDF2, bcrypt, scrypt, and Argon2id Against GPU Password Cracking". The experiment compares the time for one CPU hash with the GPU guess rate at the same setting. All passwords are synthetic and everything ran offline.
 
-- Server cost: how long one hash takes on the CPU, in milliseconds.
-- Attacker speed: how many guesses per second Hashcat sustains on an RTX 5080 against a hash made at that setting.
+## Final report results
 
-All passwords are synthetic and everything ran offline. No real user data was used.
+For each hashing budget, the report selects the largest tested work parameter that fits the budget on the CPU. Lower GPU rates mean fewer guesses per second against one hash. The fastest CPU setting took 10.85 ms, so none qualified at 10 ms.
+
+| CPU budget | PBKDF2 (H/s) | bcrypt (H/s) | scrypt (H/s) | Argon2id (H/s) |
+|-----------:|-------------:|-------------:|:-------------|---------------:|
+| 50 ms | 51,954 | 2,045 | Unavailable | 2,867 |
+| 100 ms | 25,785 | 990 | Unavailable | 784 |
+| 250 ms | 8,807 | 498 | Unavailable | 91 |
+
+Bcrypt had the lowest recorded GPU rate at 50 ms. Argon2id had the lowest at 100 and 250 ms. Scrypt had CPU timings but no valid GPU readings. The table covers one machine and the settings tested on it. [Full settings and CPU times](analysis/results/budget_comparison_tested.csv)
+
+## Reproduce the final tables and figures
+
+Run these commands from the repository root. The analysis reads the saved CSV files and uses Matplotlib to draw the figures. It runs without Hashcat or a GPU.
+
+```text
+python -m pip install -r analysis/requirements.txt
+python analysis/analyze.py
+```
+
+- [Results](analysis/results/) include the joined observations, budget selections, coverage counts, and the conditional cost of one million guesses at an assumed $1 per GPU hour.
+- [Figures](analysis/figures/) include the pipeline diagram and two plots. [LaTeX tables](analysis/tables/) contain the values used in the paper.
+- [Input hashes](analysis/results/source_sha256.json) cover the four original scripts and seven files in `out/`. Text files use LF line endings for the SHA-256 calculation so the digests also match GitHub downloads. The PNG is hashed byte for byte.
 
 ## Test machine
 
@@ -13,54 +33,21 @@ All passwords are synthetic and everything ran offline. No real user data was us
 - GPU: NVIDIA GeForce RTX 5080, 16 GB, driver 610.60 (about 4075 MB can be allocated in one block)
 - Windows 11
 - Python 3.13.14, OpenSSL 3.0.21 for hashlib scrypt and PBKDF2, argon2-cffi 25.1.0, bcrypt 5.0.0, numpy
-- Hashcat 7.0.0 on the OpenCL backend, since the CUDA Toolkit isn't installed
+- Hashcat 7.0.0 on the OpenCL backend
 
-## Scripts
+## Original scripts and data
 
-Run them in this order:
+1. `bench_server_cost.py` recorded 27 CPU medians in `out/server_cost.csv`. It timed a batch of calls at each setting. Bcrypt generated a fresh salt inside each timed call. The scrypt and Argon2id memory entries describe configured working memory. The small PBKDF2 and bcrypt memory entries are constants.
+2. `bench_gpu_speed.py` wrote `out/gpu_speed.csv` and `out/gpu_run.log`. The parser kept the **highest reported status speed** from each short run. It recorded 17 positive rates and used zero for the 10 runs that produced no usable speed. The processed data leaves those rates blank.
+3. `derive_delay_table.py` produced the preliminary settings in `out/server_delay_table.csv`.
+4. `finalize_dataset.py` combined measured and modeled rates in `out/gpu_speed_final.csv` and `out/comparison_equal_delay.csv`. The milestone figure is `out/fig_money.png`.
 
-1. `bench_server_cost.py` times one hash at each setting and writes `out/server_cost.csv`.
-2. `bench_gpu_speed.py` runs Hashcat against a test hash at each setting and writes `out/gpu_speed.csv`.
-3. `derive_delay_table.py` writes `out/server_delay_table.csv`, the strongest setting each function can use under a 10, 50, 100 or 250 ms login delay.
-4. `finalize_dataset.py` fills in the attacker rows that couldn't be measured and writes `out/gpu_speed_final.csv` and `out/comparison_equal_delay.csv`.
+The original benchmark scripts contain paths for the test machine. **Do not rerun scrypt in Hashcat on the original PC.** Scrypt testing froze the machine, and the historical GPU script includes those jobs. The saved log gives only a short label for each failure.
 
-The paths at the top of each script (`OUT`, `HC_DIR`, `WORK`) point to the original machine, so change them before running. Hashcat mode 8900 (scrypt) hung the display driver on the test machine because the RTX 5080 also drives the screen. `bench_gpu_speed.py` still has the scrypt jobs, so remove them or run on a GPU that isn't driving a display.
+## Reading the milestone estimates
 
-## Data files
+The milestone table used interpolation. Its 50 ms row gives 2,045 H/s for bcrypt and 2,332 H/s for Argon2id. The final table uses the recorded Argon2id value of 2,867 H/s at 64 MiB and 44.29 ms. Bcrypt leads under both comparisons. [Milestone table](out/comparison_equal_delay.csv)
 
-- `out/server_cost.csv`: measured. Median time of one hash at each setting, plus its memory.
-- `out/gpu_speed.csv`: the raw attacker run. Rows with `0` are runs that failed (see below).
-- `out/gpu_speed_final.csv`: the full attacker table. Each row is tagged `measured`, `derived` or `estimated` with its basis.
-- `out/server_delay_table.csv`: the strongest setting under each login delay.
-- `out/comparison_equal_delay.csv`: the main result. The setting each function reaches at each login delay and the attacker's guesses per second against it. Lower is stronger.
-- `out/gpu_run.log`: console output of the attacker run.
-- `out/fig_money.png`: attacker guesses per second against server time per hash, from `server_cost.csv` and `gpu_speed_final.csv`.
+For PBKDF2, the four observed products of iterations and H/s average 5,202,150,000. The old script divided that average by the larger iteration counts to estimate the missing rates. The six-digit iteration field in the tested Hashcat module prevented a direct measurement at one million iterations and above. [PBKDF2 extrapolations](analysis/results/pbkdf2_modeled_tail.csv) · [Hashcat module 10900](https://github.com/hashcat/hashcat/blob/v7.0.0/src/modules/module_10900.c)
 
-## How each attacker number was produced
-
-- Measured: Hashcat on the RTX 5080 against a hash made at that setting. This covers bcrypt (all 8 cost values), Argon2id (all 5 memory sizes) and PBKDF2 from 100k to 600k iterations, 17 of the 27 points.
-- Derived: PBKDF2 at 1M, 2M and 4M iterations. Hashcat mode 10900 rejects iteration counts of 1,000,000 or more, so these couldn't be run. PBKDF2 throughput is constant at 5.202e9 inner iterations per second (iterations times H/s is flat across the four measured points), so H/s = 5.202e9 / iterations.
-- Estimated: scrypt (all 7 points). Every scrypt run hung the display driver, so scrypt is estimated from the measured Argon2id curve on the same card, since both are memory bound:
-  - At 64 MiB or less, attacker speed scales with 1/memory, anchored to the measured Argon2id 64 MiB point (2,867 H/s).
-  - Above 64 MiB, it follows the measured Argon2id rate at the same memory, which already shows the drop past about 128 MiB.
-
-### Limits of the scrypt estimate
-
-- It's likely a lower bound on attacker speed. scrypt is generally more GPU friendly than Argon2id, so a real attacker probably does at least this well and maybe 2 to 3 times better. scrypt's real protection is likely no better than these numbers show.
-- The scrypt points come from the Argon2id curve, so a gap between the two at the same login delay mostly comes from their different time per MiB on this CPU. It doesn't show how much better Argon2id resists a GPU.
-- Treat the scrypt points as rough, within about 2 to 3 times.
-
-## Main result
-
-Attacker guesses per second at the same login delay (lower is stronger):
-
-| Delay | PBKDF2 | bcrypt | scrypt (est.) | Argon2id |
-|------:|-------:|-------:|--------------:|---------:|
-| 50 ms  | 33,170 | 2,045 | 8,732 | 2,332 |
-| 100 ms | 16,644 |   990 | 4,431 |   669 |
-| 250 ms |  6,763 |   498 | 1,169 |    68 |
-
-- At 100 and 250 ms Argon2id leaves the attacker the fewest guesses per second, then bcrypt, then scrypt, with PBKDF2 far behind. At 50 ms bcrypt is slightly ahead of Argon2id.
-- bcrypt beats scrypt at every delay. On this CPU scrypt takes more time per MiB, so at 100 ms it only reaches about 41 MiB while Argon2id reaches about 135 MiB.
-- The 10 ms delay is below the cheapest setting tested for every function (11 to 44 ms on this CPU), so the 10 ms rows in `comparison_equal_delay.csv` are extrapolated and less reliable.
-- Everything comes from one machine and one GPU. The server timings use single thread OpenSSL and argon2-cffi on this CPU, and a tuned server build could differ.
+For scrypt, the old estimates borrowed the Argon2id rate at comparable memory. All seven scrypt GPU observations are missing, so the accuracy of that estimate and the GPU ranking of scrypt remain unknown. The old interpolation also gave settings such as `N = 42,408` at 100 ms. Scrypt requires a power of two. The tested setting under that budget was `N = 32,768` at 77.10 ms. [RFC 7914](https://www.rfc-editor.org/rfc/rfc7914)

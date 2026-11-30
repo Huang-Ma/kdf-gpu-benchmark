@@ -1,0 +1,7 @@
+function,budget_ms,guesses,gpu_hps,seconds,gpu_hours,assumed_usd_per_gpu_hour,conditional_usd,status
+PBKDF2-HMAC-SHA256,100,1000000,25785.0,38.78223773511731,0.010772843815310365,1.0,0.010772843815310365,"conditional arithmetic, not a password recovery observation"
+bcrypt,100,1000000,990.0,1010.10101010101,0.28058361391694725,1.0,0.28058361391694725,"conditional arithmetic, not a password recovery observation"
+"Argon2id (t=1,p=1)",100,1000000,784.0,1275.5102040816328,0.3543083900226758,1.0,0.3543083900226758,"conditional arithmetic, not a password recovery observation"
+PBKDF2-HMAC-SHA256,250,1000000,8807.0,113.54604292040422,0.03154056747789006,1.0,0.03154056747789006,"conditional arithmetic, not a password recovery observation"
+bcrypt,250,1000000,498.0,2008.0321285140562,0.5577867023650156,1.0,0.5577867023650156,"conditional arithmetic, not a password recovery observation"
+"Argon2id (t=1,p=1)",250,1000000,91.0,10989.010989010989,3.0525030525030523,1.0,3.0525030525030523,"conditional arithmetic, not a password recovery observation"

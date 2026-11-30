@@ -1,0 +1,20 @@
+\begin{tabular}{rllrrr}
+\toprule
+Budget (ms) & Function & Selected setting & CPU time (ms) & Memory (MiB) & GPU rate (H/s) \\
+\midrule
+50 & PBKDF2 & 100k iterations & 28.90 & --- & 51,954 \\
+50 & bcrypt & Cost 10 & 43.31 & --- & 2,045 \\
+50 & scrypt & $N=2^{14}$ & 37.76 & 16 & Unavailable \\
+50 & Argon2id & 64 MiB & 44.29 & 64 & 2,867 \\
+\midrule
+100 & PBKDF2 & 200k iterations & 68.01 & --- & 25,785 \\
+100 & bcrypt & Cost 11 & 85.33 & --- & 990 \\
+100 & scrypt & $N=2^{15}$ & 77.10 & 32 & Unavailable \\
+100 & Argon2id & 128 MiB & 94.80 & 128 & 784 \\
+\midrule
+250 & PBKDF2 & 600k iterations & 195.08 & --- & 8,807 \\
+250 & bcrypt & Cost 12 & 172.98 & --- & 498 \\
+250 & scrypt & $N=2^{16}$ & 155.10 & 64 & Unavailable \\
+250 & Argon2id & 256 MiB & 195.86 & 256 & 91 \\
+\bottomrule
+\end{tabular}

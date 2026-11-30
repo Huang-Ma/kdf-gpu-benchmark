@@ -1,0 +1,26 @@
+{
+  "cpu_points": 27,
+  "gpu_recorded": 17,
+  "gpu_unavailable": 10,
+  "pbkdf2_iteration_rate_mean": 5202150000.0,
+  "pbkdf2_iteration_rate_range": [
+    5157000000.0,
+    5284200000.0
+  ],
+  "pbkdf2_iteration_rate_spread_percent": 2.4451428736195613,
+  "invalid_scrypt_settings_in_legacy_comparison": [
+    4510,
+    21518,
+    42408,
+    105884
+  ],
+  "pbkdf2_vs_argon2_rate_ratio_100ms": 32.889030612244895,
+  "pbkdf2_vs_argon2_rate_ratio_250ms": 96.78021978021978,
+  "bcrypt_vs_argon2_rate_ratio_250ms": 5.472527472527473,
+  "notes": [
+    "Memory columns for scrypt/Argon2id are configured or calculated working memory, not observed peak RSS.",
+    "Original PBKDF2 and bcrypt memory constants are omitted from the processed memory column.",
+    "No new GPU or CPU benchmarks were run by this analysis.",
+    "Scrypt GPU results remain unavailable. The inherited cross-algorithm estimates do not establish bounds."
+  ]
+}

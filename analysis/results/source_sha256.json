@@ -1,0 +1,13 @@
+{
+  "bench_gpu_speed.py": "20af09094bdd574873ccd91e744e61e7f19f3e6241404686d2c1b4934bb80c64",
+  "bench_server_cost.py": "ea4c5c83be47070eb791837bda6260bdd2bd2aefc74770ea8249347ffacc48b3",
+  "derive_delay_table.py": "2aa40ad56f1ac04940520b5e6b7410168bdb0c1f9ee43c7961baf0d95121dbe0",
+  "finalize_dataset.py": "87542b5bd5ebdc1e27a6e375518e2f77f8bb90f5cca84411d2a1a5fba95c0d02",
+  "out/comparison_equal_delay.csv": "cd86a068c6b29ca3fa09083d0565cf998b809931ecd034e71f0c45445fe011e7",
+  "out/fig_money.png": "6cdabd6f289f2ab2cc518eb72ced9ee9731974c280120b2c03be7d004a812547",
+  "out/gpu_run.log": "83f040201f7aaaef8de6dcc7054c92802460b15be085f0e2fdfb58f03867cc32",
+  "out/gpu_speed.csv": "8ed07cf479ece5178b92ab98d26ab245180bc346adfab320f34d3f0caace9be8",
+  "out/gpu_speed_final.csv": "27c54f7829a2f0e1a0162016ce89430427cecd2c53ddf90015fe10408124ae70",
+  "out/server_cost.csv": "01225529b9f6d21d42a6d7aff96871bbdd51b138efe14e4a62e4e89a9b049977",
+  "out/server_delay_table.csv": "98ddfba84f805ef59ac6779d13719607239f04ae7f9680774f734e69e4fa042e"
+}

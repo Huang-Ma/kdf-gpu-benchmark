@@ -1,0 +1,17 @@
+function,budget_ms,param,value,server_ms,configured_memory_mib,gpu_hps,status
+PBKDF2-HMAC-SHA256,10,,,,,,no tested setting within budget
+bcrypt,10,,,,,,no tested setting within budget
+"scrypt (r=8,p=1)",10,,,,,,no tested setting within budget
+"Argon2id (t=1,p=1)",10,,,,,,no tested setting within budget
+PBKDF2-HMAC-SHA256,50,iterations,100000,28.9031,,51954.0,tested pair
+bcrypt,50,cost,10,43.3052,,2045.0,tested pair
+"scrypt (r=8,p=1)",50,N,16384,37.7605,16.0,,GPU observation unavailable
+"Argon2id (t=1,p=1)",50,memory_KiB,65536,44.2927,64.0,2867.0,tested pair
+PBKDF2-HMAC-SHA256,100,iterations,200000,68.0099,,25785.0,tested pair
+bcrypt,100,cost,11,85.3266,,990.0,tested pair
+"scrypt (r=8,p=1)",100,N,32768,77.1028,32.0,,GPU observation unavailable
+"Argon2id (t=1,p=1)",100,memory_KiB,131072,94.7983,128.0,784.0,tested pair
+PBKDF2-HMAC-SHA256,250,iterations,600000,195.0837,,8807.0,tested pair
+bcrypt,250,cost,12,172.9846,,498.0,tested pair
+"scrypt (r=8,p=1)",250,N,65536,155.0989,64.0,,GPU observation unavailable
+"Argon2id (t=1,p=1)",250,memory_KiB,262144,195.8625,256.0,91.0,tested pair

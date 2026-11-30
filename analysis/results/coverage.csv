@@ -1,0 +1,5 @@
+function,cpu_points,gpu_recorded,gpu_unavailable
+PBKDF2-HMAC-SHA256,7,4,3
+bcrypt,8,8,0
+"scrypt (r=8,p=1)",7,0,7
+"Argon2id (t=1,p=1)",5,5,0
